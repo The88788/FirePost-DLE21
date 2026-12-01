@@ -77,19 +77,19 @@
     
 <a href="#wrapper" data-type="section-switch" class="scrollup"><i class="icofont-bubble-up"></i></a>
 
-<div id="header-search" class="header-search">
+<div id="header-search" class="header-search" inert>
   <div class="header-search-form">
     <form method="post" action="{THEME}/../../index.php">
       <input type="hidden" name="do" value="search" />
       <input type="hidden" name="subaction" value="search" />
-      <input type="search" name="story" placeholder="Поиск по сайту..." autofocus />
+      <input type="search" name="story" placeholder="Поиск по сайту..." />
       <button class="search-btn" type="submit"><i class="icofont-search"></i></button>
     </form>
     <button class="close" type="button" aria-label="Close">&times;</button>
   </div>
 </div>
 
-<script src="{THEME}/js/firepost.js?v=1.0.1" defer></script>
+<script src="{THEME}/js/firepost.js?v=1.0.2" defer></script>
 </body>
 </html>
 

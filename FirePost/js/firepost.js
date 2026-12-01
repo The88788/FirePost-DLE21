@@ -72,6 +72,7 @@
     function closeSearch() {
         if (!search?.classList.contains('open')) return;
         search.classList.remove('open');
+        search.inert = true;
         searchOpener?.focus();
     }
     document.addEventListener('click', async event => {
@@ -105,6 +106,7 @@
         if (target.closest('a[href="#header-search"]')) {
             event.preventDefault();
             searchOpener = target.closest('a');
+            if (search) search.inert = false;
             search?.classList.add('open');
             search?.querySelector('input[type="search"]')?.focus();
         }
@@ -149,7 +151,9 @@
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') { closeDropdowns(); closeSideMenu(); closeSearch(); document.querySelectorAll('.drop-menu.show').forEach(menu => menu.classList.remove('show')); }
         if ((event.ctrlKey || event.metaKey) && event.code === 'KeyK') {
-            event.preventDefault(); searchOpener = document.activeElement;
+            event.preventDefault();
+            if (!search?.classList.contains('open')) searchOpener = document.activeElement;
+            if (search) search.inert = false;
             search?.classList.add('open'); search?.querySelector('input[type="search"]')?.focus();
         }
         if (search?.classList.contains('open') && event.key === 'Tab') {
